@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GELATO HOUSE — دنیایی از طعم‌های شیرین و خنک.">
+<title>Gelato House | جلاتو هاووس</title>
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<!-- ========== هدر ========== -->
+<header>
+    <div class="logo">🍦 GELATO HOUSE 🎀</div>
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#products">محصولات</a>
+        <a href="#info">آمار ما</a>
+        <a href="#about">درباره ما</a>
+    </nav>
+</header>
+
+<button class="button cart-button" id="openCart">🛍️ سبد خرید <span class="cart-count" id="cartCount">۰</span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ========== بخش اصلی ========== -->
+<section class="hero" id="home">
+    <div class="ice ice1">🍦</div>
+    <div class="ice ice2">🍨</div>
+    <div class="ice ice3">🍓</div>
+    <div class="ice ice4">🎀</div>
+    <div class="ice ice5">🌸</div>
+    <div class="ice ice6">🍧</div>
+
+    <h1>Gelato House</h1>
+    <p>
+        دنیایی از طعم های شیرین و خنک!
+        <br>
+        هر اسکوپ، یک تجربه جدید 💕
+    </p>
+    <button class="button" id="showProducts">مشاهده بستنی ها</button>
+</section>
+
+<!-- ========== جستجو و دسته‌بندی ========== -->
+<section class="search-section">
+    <h2>🍒 بستنی مورد علاقه ات رو پیدا کن!</h2>
+    <input type="text" id="searchInput" class="search-box" placeholder="اسم بستنی رو جستجو کن...">
+</section>
+
+<section class="categories">
+    <button class="category active" data-filter="all">همه محصولات</button>
+    <button class="category" data-filter="fruit">میوه ای</button>
+    <button class="category" data-filter="chocolate">شکلاتی</button>
+    <button class="category" data-filter="special">ویژه</button>
+</section>
+
+<!-- ========== محصولات ========== -->
+<section class="products" id="products">
+    <h2 class="section-title">Our Ice Creams 🍦</h2>
+    <!-- کارت‌ها از روی لیست PRODUCTS در اسکریپت ساخته می‌شوند -->
+    <div class="product-container" id="productContainer"></div>
+    <p class="no-result" id="noResult">متأسفیم! محصولی با این نام پیدا نشد 🍦</p>
+</section>
+
+<!-- ========== آمار ========== -->
+<section class="info" id="info">
+    <h2>Gelato House In Numbers</h2>
+    <div class="info-container">
+        <div class="info-card"><h3>۱۵+</h3><p>طعم متنوع بستنی</p></div>
+        <div class="info-card"><h3>۵۰۰۰+</h3><p>مشتری خوشحال</p></div>
+        <div class="info-card"><h3>۱۰۰٪</h3><p>عشق به بستنی</p></div>
+        <div class="info-card"><h3>۵⭐</h3><p>کیفیت و تازگی</p></div>
+    </div>
+</section>
+
+<!-- ========== درباره ما ========== -->
+<section class="about" id="about">
+    <h2>About Gelato House</h2>
+    <p>
+        به جلاتو هاووس خوش آمدید!
+        ما اینجا هستیم تا با طعم های خاص،
+        لحظات شیرین و خاطره انگیزی برای شما بسازیم.
+        از شکلاتی گرفته تا میوه ای،
+        برای هر سلیقه ای یک طعم خوشمزه داریم.
+    </p>
+</section>
+
+<!-- ========== جزئیات محصول ========== -->
+<section class="page-overlay" id="productDetails">
+    <div class="panel">
+        <button class="button secondary" id="closeDetails">بازگشت ←</button>
+        <br><br>
+        <img id="detailImage" src="" alt="">
+        <h2 id="detailName"></h2>
+        <p id="detailDescription"></p>
+        <p class="price" id="detailPrice"></p>
+        <div class="quantity">
+            <button type="button" id="plus" aria-label="بیشتر">+</button>
+            <strong id="detailQuantity">۱</strong>
+            <button type="button" id="minus" aria-label="کمتر">−</button>
+        </div>
+        <button class="button" id="addToCart">افزودن به سبد خرید 🛒</button>
+    </div>
+</section>
+
+<!-- ========== تکمیل سفارش ========== -->
+<section class="page-overlay" id="orderPanel">
+    <div class="panel">
+        <button class="button secondary" id="closeOrder">بازگشت ←</button>
+        <h2>🎀 تکمیل سفارش</h2>
+        <div id="cartItems"></div>
+        <p class="price" id="orderPrice"></p>
+
+        <form id="orderForm" novalidate>
+            <label for="customerName">نام و نام خانوادگی:</label>
+            <input type="text" id="customerName" placeholder="نام شما">
+
+            <label for="customerAddress">آدرس تحویل:</label>
+            <input type="text" id="customerAddress" placeholder="آدرس کامل خود را وارد کنید">
+
+            <label for="deliveryTime">ساعت تحویل سفارش:</label>
+            <select id="deliveryTime">
+                <option value="">انتخاب ساعت</option>
+                <option>۱۰:۰۰ تا ۱۲:۰۰</option>
+                <option>۱۲:۰۰ تا ۱۴:۰۰</option>
+                <option>۱۴:۰۰ تا ۱۶:۰۰</option>
+                <option>۱۶:۰۰ تا ۱۸:۰۰</option>
+                <option>۱۸:۰۰ تا ۲۰:۰۰</option>
+                <option>۲۰:۰۰ تا ۲۲:۰۰</option>
+            </select>
+
+            <label for="paymentMethod">روش پرداخت:</label>
+            <select id="paymentMethod">
+                <option value="">انتخاب روش پرداخت</option>
+                <option value="cash">پرداخت نقدی</option>
+                <option value="installment">پرداخت اقساطی</option>
+            </select>
+
+            <div class="installment" id="installmentInfo" hidden>
+                <h3>پرداخت در ۲ قسط 💳</h3>
+                <ul id="installmentList"></ul>
+            </div>
+
+            <button type="submit" class="button" id="payButton">ثبت سفارش و پرداخت 💕</button>
+        </form>
+
+        <p class="message" id="orderMessage" aria-live="polite"></p>
+        <p><small>این سفارش آزمایشی است؛ جایی ذخیره نمی‌شود و مبلغ به درگاه ارسال نمی‌شود.</small></p>
+    </div>
+</section>
+
+<!-- ========== فوتر ========== -->
+<footer>
+    <h3>🍦 GELATO HOUSE</h3>
+    <p>Made with love and ice cream. 🎀</p>
+    <p>📍 آدرس: نیاوران، خیابان صدر</p>
+    <p>📞 تلفن: <span dir="ltr">021-44499591</span></p>
+    <p>© 2026 Gelato House | Student Project (هنرجوی هنرستان شهید ایرج رستمی)</p>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+
+</body>
+</html>
