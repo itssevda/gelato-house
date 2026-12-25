@@ -1,22 +1,23 @@
 # 🍦 GELATO HOUSE 🎀
 
-A colorful, Persian-language ice cream shop website created as a student project. Visitors can browse flavors, filter products, view product details, add items to a shopping cart, and complete a simulated order.
+A colorful, Persian-language ice cream shop website created as a student project. Visitors can browse ice cream flavors, search and filter products, view product details, add items to a shopping cart, and complete a simulated checkout process.
 
 ## Features
 
 - Responsive, RTL Persian interface
 - Product search and category filters
 - Product detail panel
-- Shopping cart saved in the browser with `localStorage`
-- Sample checkout form and installment preview
-- Standalone SVG illustrations for each product
+- Shopping cart saved in the browser using `localStorage`
+- Sample checkout form and installment payment preview
+- Custom product images in PNG format
+- Interactive shopping experience built with vanilla JavaScript
 
 ## Built with
 
 - HTML5
 - CSS3
 - Vanilla JavaScript
-- SVG
+- PNG images
 
 ## Project structure
 
@@ -31,25 +32,32 @@ gelato-house/
     │   └── main.js
     └── images/
         └── products/
-            ├── product-01.svg
-            ├── product-02.svg
-            └── ...
+            ├── Strawberry Ice Cream.png
+            ├── Chocolate Ice Cream.png
+            ├── Vanilla Ice Cream.png
+            ├── Blueberry Ice Cream.png
+            ├── Caramel Ice Cream.png
+            └── Nutella Ice Cream.png
 ```
 
 ## Run locally
 
-Open `index.html` in a browser. No build step or package installation is required.
+Open `index.html` in your browser. No build step or package installation is required.
 
 ## Deploy with GitHub Pages
 
-1. Push the contents of this folder to the root of a GitHub repository.
+1. Push the project files to the root of your GitHub repository.
 2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/(root)`, then save.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Choose the `main` branch and `/ (root)` folder, then save.
 
 ## Demo notice
 
-This is a front-end educational demo. Checkout does not create a real order or process a payment. Cart contents are stored locally in the visitor's browser only.
+This project is a front-end educational demo. Checkout is simulated and does not create real orders or process actual payments. Cart contents are stored locally in the visitor's browser using `localStorage`.
+
+## Live Demo
+
+[View GELATO HOUSE](https://sherafatsevda45-beep.github.io/gelato-house/)
 
 ---
 
