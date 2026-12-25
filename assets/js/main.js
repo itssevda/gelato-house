@@ -8,32 +8,32 @@ const PRODUCTS = [
     {
         name: "بستنی توت فرنگی", category: "fruit", price: 120,
         description: "بستنی خوشمزه توت فرنگی با طعم طبیعی میوه و بافتی نرم و خامه ای.",
-        image: "assets/images/products/product-01.svg"
+        image: "assets/images/products/Strawberry Ice Cream.png"
     },
     {
         name: "بستنی شکلاتی", category: "chocolate", price: 140,
         description: "ترکیبی جذاب از شکلات غلیظ و بستنی خامه ای برای عاشقان شکلات.",
-        image: "assets/images/products/product-02.svg"
+        image: "assets/images/products/Chocolate Ice Cream.png"
     },
     {
         name: "بستنی وانیلی", category: "special", price: 110,
         description: "بستنی کلاسیک وانیلی با عطر دلنشین و طعمی ملایم.",
-        image: "assets/images/products/product-03.svg"
+        image: "assets/images/products/Vanilla Ice Cream.png"
     },
     {
         name: "بستنی بلوبری", category: "fruit", price: 130,
         description: "بستنی میوه ای بلوبری با طعمی خنک و شیرین.",
-        image: "assets/images/products/product-04.svg"
+        image: "assets/images/products/Blueberry Ice Cream.png"
     },
     {
         name: "بستنی کارامل", category: "special", price: 150,
         description: "بستنی کاراملی با سس شیرین کارامل و طعمی خاص.",
-        image: "assets/images/products/product-05.svg"
+        image: "assets/images/products/Caramel Ice Cream.png"
     },
     {
         name: "بستنی نوتلا", category: "chocolate", price: 170,
         description: "بستنی شکلاتی نوتلا با طعمی غنی و بافتی خامه ای.",
-        image: "assets/images/products/product-06.svg"
+        image: "assets/images/products/Nutella Ice Cream.png"
     }
 ];
 
@@ -45,7 +45,7 @@ const toPersian = (value) => value.toLocaleString("fa-IR");
 
 let selectedProduct = null;
 let quantity = 1;
-let cart = loadCart(); // { "اسم محصول": تعداد }
+let cart = loadCart();
 let toastTimer = null;
 let activeCategory = "all";
 let redirectTimer = null;
@@ -78,7 +78,7 @@ function createCard(product) {
         if (event.key === "Enter" && event.target === card) openDetails(product);
     });
     card.querySelector("button").addEventListener("click", (event) => {
-        event.stopPropagation(); // صفحه جزئیات باز نشود
+        event.stopPropagation();
         addToCart(product, 1);
     });
     return card;
@@ -99,14 +99,19 @@ const cartTotal = () =>
     PRODUCTS.reduce((sum, p) => sum + p.price * (cart[p.name] || 0), 0);
 
 function updateCart() {
-    try { localStorage.setItem("gelatoCart", JSON.stringify(cart)); } catch {}
+    try {
+        localStorage.setItem("gelatoCart", JSON.stringify(cart));
+    } catch {}
 
     const count = Object.values(cart).reduce((sum, n) => sum + n, 0);
     $("cartCount").textContent = toPersian(count);
 
     const items = PRODUCTS.filter((p) => cart[p.name]);
     $("cartItems").replaceChildren(...items.map(createCartRow));
-    if (!items.length) $("cartItems").innerHTML = "<p>سبد خریدت هنوز خالیه 🍨</p>";
+
+    if (!items.length) {
+        $("cartItems").innerHTML = "<p>سبد خریدت هنوز خالیه 🍨</p>";
+    }
 
     $("orderPrice").textContent = "جمع کل: " + formatPrice(cartTotal());
     $("orderForm").hidden = !items.length;
@@ -125,16 +130,24 @@ function createCartRow(product) {
         </div>
         <span>${formatPrice(product.price * cart[product.name])}</span>
     `;
+
     row.querySelectorAll("button").forEach((button) => {
-        button.addEventListener("click", () => changeCount(product.name, Number(button.dataset.step)));
+        button.addEventListener("click", () =>
+            changeCount(product.name, Number(button.dataset.step))
+        );
     });
+
     return row;
 }
 
 function changeCount(name, step) {
-    cancelRedirect(); // اگر سبد عوض شد، دوباره باید ثبت کند
+    cancelRedirect();
     cart[name] = (cart[name] || 0) + step;
-    if (cart[name] <= 0) delete cart[name];
+
+    if (cart[name] <= 0) {
+        delete cart[name];
+    }
+
     updateCart();
 }
 
@@ -143,8 +156,11 @@ function addToCart(product, count) {
 
     $("toast").textContent = `${product.name} به سبد اضافه شد 💕`;
     $("toast").classList.add("show");
+
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2000);
+    toastTimer = setTimeout(() => {
+        $("toast").classList.remove("show");
+    }, 2000);
 }
 
 /* ========== پنل‌ها ========== */
@@ -152,6 +168,7 @@ function showPanel(id) {
     document.querySelectorAll(".page-overlay").forEach((panel) => {
         panel.classList.toggle("open", panel.id === id);
     });
+
     document.body.classList.toggle("locked", Boolean(id));
 }
 
@@ -186,7 +203,7 @@ function cancelRedirect() {
 }
 
 function closePanels() {
-    cancelRedirect(); // اگر برگشت زد، به درگاه نرود
+    cancelRedirect();
     showPanel(null);
 }
 
@@ -194,13 +211,16 @@ function closePanels() {
 function updateInstallments() {
     const isInstallment = $("paymentMethod").value === "installment";
     $("installmentInfo").hidden = !isInstallment;
+
     if (!isInstallment) return;
 
     const amount = cartTotal() / INSTALLMENT_COUNT;
     const labels = ["قسط اول", "قسط دوم"];
 
     $("installmentList").innerHTML = labels
-        .map((label) => `<li><span>${label}</span><strong>${formatPrice(amount)}</strong></li>`)
+        .map((label) =>
+            `<li><span>${label}</span><strong>${formatPrice(amount)}</strong></li>`
+        )
         .join("");
 }
 
@@ -213,7 +233,13 @@ function showMessage(text, isError = false) {
 function submitOrder(event) {
     event.preventDefault();
 
-    const fields = ["customerName", "customerAddress", "deliveryTime", "paymentMethod"];
+    const fields = [
+        "customerName",
+        "customerAddress",
+        "deliveryTime",
+        "paymentMethod"
+    ];
+
     const isComplete = fields.every((id) => $(id).value.trim() !== "");
 
     if (!isComplete) {
@@ -228,7 +254,10 @@ function submitOrder(event) {
         : cartTotal();
 
     $("payButton").disabled = true;
-    showMessage(`🎉 سفارش ثبت شد! مبلغ قابل پرداخت: ${formatPrice(payNow)}. در حال انتقال به درگاه پرداخت...`);
+
+    showMessage(
+        `🎉 سفارش ثبت شد! مبلغ قابل پرداخت: ${formatPrice(payNow)}. در حال انتقال به درگاه پرداخت...`
+    );
 
     redirectTimer = setTimeout(() => {
         window.location.href = PAYMENT_URL;
@@ -236,13 +265,17 @@ function submitOrder(event) {
 }
 
 /* ========== رویدادها ========== */
-$("showProducts").addEventListener("click", () => $("products").scrollIntoView());
+$("showProducts").addEventListener("click", () =>
+    $("products").scrollIntoView()
+);
+
 $("searchInput").addEventListener("input", renderProducts);
 
 document.querySelectorAll(".category").forEach((button) => {
     button.addEventListener("click", () => {
         document.querySelector(".category.active").classList.remove("active");
         button.classList.add("active");
+
         activeCategory = button.dataset.filter;
         renderProducts();
     });
@@ -251,15 +284,24 @@ document.querySelectorAll(".category").forEach((button) => {
 $("closeDetails").addEventListener("click", closePanels);
 $("closeOrder").addEventListener("click", closePanels);
 $("openCart").addEventListener("click", openOrder);
-$("plus").addEventListener("click", () => setQuantity(quantity + 1));
-$("minus").addEventListener("click", () => setQuantity(quantity - 1));
+
+$("plus").addEventListener("click", () =>
+    setQuantity(quantity + 1)
+);
+
+$("minus").addEventListener("click", () =>
+    setQuantity(quantity - 1)
+);
+
 $("addToCart").addEventListener("click", () => {
     addToCart(selectedProduct, quantity);
     closePanels();
 });
+
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closePanels();
 });
+
 $("paymentMethod").addEventListener("change", updateInstallments);
 $("orderForm").addEventListener("submit", submitOrder);
 
