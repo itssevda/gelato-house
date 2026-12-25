@@ -57,7 +57,7 @@ This project is a front-end educational demo. Checkout is simulated and does not
 
 ## Live Demo
 
-[View GELATO HOUSE](https://sherafatsevda45-beep.github.io/gelato-house/)
+[View GELATO HOUSE](https://itssevda.github.io/gelato-house/)
 
 ---
 
