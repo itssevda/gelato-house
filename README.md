@@ -63,7 +63,7 @@ This project is a front-end educational demo. Checkout and payment are simulated
 
 ## Live Demo
 
-[View GELATO HOUSE](https://itssevda.github.io/gelato-house/)
+[View GELATO HOUSE](https://itssevda.github.io/gelato-house)
 
 ---
 
