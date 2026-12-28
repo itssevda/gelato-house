@@ -8,9 +8,11 @@ A colorful, Persian-language ice cream shop website created as a student project
 - Product search and category filters
 - Product detail panel
 - Shopping cart saved in the browser using `localStorage`
-- Sample checkout form and installment payment preview
+- Dedicated payment page
+- Checkout form and installment payment preview
 - Custom product images in PNG format
 - Interactive shopping experience built with vanilla JavaScript
+- Responsive payment interface
 
 ## Built with
 
@@ -18,18 +20,22 @@ A colorful, Persian-language ice cream shop website created as a student project
 - CSS3
 - Vanilla JavaScript
 - PNG images
+- Browser `localStorage`
 
 ## Project structure
 
 ```text
 gelato-house/
 ├── index.html
+├── payment.html
 ├── README.md
 └── assets/
     ├── css/
-    │   └── style.css
+    │   ├── style.css
+    │   └── payment.css
     ├── js/
-    │   └── main.js
+    │   ├── main.js
+    │   └── payment.js
     └── images/
         └── products/
             ├── Strawberry Ice Cream.png
@@ -53,7 +59,7 @@ Open `index.html` in your browser. No build step or package installation is requ
 
 ## Demo notice
 
-This project is a front-end educational demo. Checkout is simulated and does not create real orders or process actual payments. Cart contents are stored locally in the visitor's browser using `localStorage`.
+This project is a front-end educational demo. Checkout and payment are simulated and do not create real orders or process actual payments. Cart contents are stored locally in the visitor's browser using `localStorage`.
 
 ## Live Demo
 
