@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرداخت آزمایشی | Gelato House</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/payment.css">
+</head>
+<body class="payment-page">
+
+<div class="demo-banner">⚠️ این صفحه نمایشی است و درگاه بانکی نیست. اطلاعات کارت واقعی وارد نکنید.</div>
+
+<main class="panel">
+    <h2>🎀 پرداخت آزمایشی Gelato House</h2>
+    <p class="price" id="amount"></p>
+
+    <form id="payForm" autocomplete="off" novalidate>
+        <p class="hint">کارت آزمایشی: در همه‌ی خانه‌ها فقط <strong>صفر</strong> وارد کنید.</p>
+
+        <label for="card">شماره کارت (۱۶ رقم)</label>
+        <input id="card" dir="ltr" inputmode="numeric" maxlength="16" placeholder="0000000000000000">
+
+        <div class="row">
+            <div><label for="cvv">CVV2</label><input id="cvv" dir="ltr" inputmode="numeric" maxlength="3" placeholder="000"></div>
+            <div><label for="month">ماه انقضا</label><input id="month" dir="ltr" inputmode="numeric" maxlength="2" placeholder="00"></div>
+            <div><label for="year">سال انقضا</label><input id="year" dir="ltr" inputmode="numeric" maxlength="2" placeholder="00"></div>
+        </div>
+
+        <label for="pin">رمز دوم</label>
+        <input id="pin" dir="ltr" inputmode="numeric" maxlength="6" placeholder="000000">
+
+        <button type="submit" class="button">پرداخت آزمایشی 💕</button>
+    </form>
+
+    <p class="message" id="message" aria-live="polite"></p>
+    <a class="button secondary" href="index.html">بازگشت به فروشگاه</a>
+</main>
+
+<script src="assets/js/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* صفحه پرداخت آزمایشی */
+.payment-page { padding: 0 15px 30px; }
+
+.demo-banner {
+    margin: 0 -15px;
+    padding: 14px;
+    text-align: center;
+    background: #fff3cd;
+    color: #7a5700;
+    line-height: 1.8;
+}
+
+.payment-page .panel { max-width: 480px; }
+.payment-page a.button { display: inline-block; text-decoration: none; }
+.panel input { text-align: center; }
+
+.row { display: flex; gap: 10px; }
+.row > div { flex: 1; min-width: 0; }

@@ -1,5 +1,5 @@
 /* ========== تنظیمات ========== */
-const PAYMENT_URL = "https://www.sep.ir/";
+const PAYMENT_URL = "payment.html";
 const INSTALLMENT_COUNT = 2;
 const REDIRECT_DELAY = 2500; // میلی‌ثانیه
 
@@ -256,11 +256,11 @@ function submitOrder(event) {
     $("payButton").disabled = true;
 
     showMessage(
-        `🎉 سفارش ثبت شد! مبلغ قابل پرداخت: ${formatPrice(payNow)}. در حال انتقال به درگاه پرداخت...`
+        `🎉 سفارش ثبت شد! مبلغ قابل پرداخت: ${formatPrice(payNow)}. در حال انتقال به صفحه پرداخت آزمایشی...`
     );
 
     redirectTimer = setTimeout(() => {
-        window.location.href = PAYMENT_URL;
+        window.location.href = `${PAYMENT_URL}?amount=${payNow}`;
     }, REDIRECT_DELAY);
 }
 
